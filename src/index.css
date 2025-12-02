@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 p-0 font-sans bg-space-dark text-white overflow-x-hidden;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65); /* ← Increase this number to make darker */
+    pointer-events: none; 
+    z-index: -1;
+  }
+
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-space-blue via-space-lightblue to-space-purple bg-clip-text text-transparent;
+  }
+
+  .text-gradient-extended {
+    @apply bg-gradient-to-r from-space-blue via-space-lightblue via-space-purple to-space-pink bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply bg-opacity-80 backdrop-blur-[10px];
+  }
+
+  .glow-effect {
+    @apply shadow-[0_0_20px_rgba(0,242,254,0.5)];
+  }
+
+  .glow-effect-strong {
+    @apply shadow-[0_0_40px_rgba(0,242,254,0.8)];
+  }
+}
+
+
+
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
